@@ -3,11 +3,13 @@ package cn.dale.ai.domain.agent.service.armory.factory;
 import cn.bugstack.wrench.design.framework.tree.StrategyHandler;
 import cn.dale.ai.domain.agent.model.entity.ArmoryCommandEntity;
 import cn.dale.ai.domain.agent.model.valobj.AiAgentRegisterVO;
+import cn.dale.ai.domain.agent.service.armory.node.AiApiNode;
 import cn.dale.ai.domain.agent.service.armory.node.RootNode;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.ai.openai.api.OpenAiApi;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -33,6 +35,7 @@ public class DefaultArmoryFactory {
     @AllArgsConstructor
     @NoArgsConstructor
     public static class DynamicContext{
+        private OpenAiApi openAiApi;
         private Map<String, Object> dataObjects = new HashMap<>();
         public <T> void setValue(String key, T value){
             dataObjects.put(key, value);
